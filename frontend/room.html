@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas Hold’in Death · Sala</title>
+  <link rel="stylesheet" href="/static/css/v4.css?v=thd_count_8_3">
+  <link rel="icon" href="/static/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png">
+</head>
+<body class="page-room">
+  <div class="retro-noise"></div>
+  <div id="joinGateOverlay" class="join-gate-overlay hidden">
+    <div class="login-skull-decor join-skull-decor" aria-hidden="true">
+      <img class="login-skull-gif skull-tl" src="/static/assets/skull_laugh.gif" alt="">
+      <img class="login-skull-gif skull-tr" src="/static/assets/skull_laugh.gif" alt="">
+      <img class="login-skull-gif skull-bl" src="/static/assets/skull_laugh.gif" alt="">
+      <img class="login-skull-gif skull-br" src="/static/assets/skull_laugh.gif" alt="">
+    </div>
+    <section class="join-gate-card">
+      <div class="overline">ENTRADA DA SALA</div>
+      <h1>Assine seu nome</h1>
+      <p>Digite um nickname para entrar na sala. Se o link já veio direto com a room, você ainda pode trocar o nome na sala de espera antes da partida.</p>
+      <div id="joinGateError" class="error-line"></div>
+      <label class="label">NICKNAME
+        <input id="gateNameInput" maxlength="16" placeholder="Ex: aloyadua" autocomplete="off">
+      </label>
+      <div class="mask-picker gate-mask-picker">
+        <div class="mask-title">MÁSCARA / AVATAR</div>
+        <div id="gateMaskGrid" class="mask-grid placeholder"></div>
+        <p class="mask-note">Máscara sorteada automaticamente ao entrar, sem repetir na sala.</p>
+      </div>
+      <button id="joinGateBtn" class="big-btn small" type="button">ENTRAR NA SALA</button>
+    </section>
+  </div>
+
+  <div id="muzzleFlash" class="muzzle-flash"></div>
+  <div id="gunOverlay" class="gun-overlay"><div class="gun-arm"></div><div class="gun-body"></div><div class="gun-barrel"></div></div>
+
+
+  <div id="contractOverlay" class="contract-overlay hidden" aria-live="polite">
+    <div class="soul-contract">
+      <div class="contract-topline">TEXAS HOLD 'IN DEATH · ACORDO DE SANGUE</div>
+      <h1 id="contractTitle">CONTRATO DAS ALMAS</h1>
+      <p id="contractText" class="contract-text">Ao sentar nesta mesa, cada jogador entrega vida, alma e sangue ao pacto. As fichas são apenas a forma visível da dívida.</p>
+      <div class="contract-terms">
+        <span id="contractChips">FICHAS: —</span>
+        <span id="contractBlinds">BLINDS: —</span>
+        <span id="contractRoom">SALA: —</span>
+        <span id="contractAllIn">ALL-IN PRÉ-FLOP: —</span>
+      </div>
+      <div class="contract-divider">✦ ALMAS SENTADAS ✦</div>
+      <div id="contractSignatures" class="contract-signatures"></div>
+      <button id="contractCloseBtn" class="contract-close" type="button">ASSINANDO CONTRATO...</button>
+    </div>
+  </div>
+
+  <header class="room-topbar">
+    <div class="room-brand">
+      <img class="header-skull-gif" src="/static/assets/skull_laugh.gif" alt="" aria-hidden="true">
+      <strong>TEXAS HOLD 'IN DEATH</strong>
+      <span class="muted">Sala:</span> <button id="roomCodeBtn" class="code-pill"></button>
+      <span class="muted">Link:</span> <button id="copyLinkBtn" class="mini-btn">copiar</button>
+    </div>
+    <div class="top-actions">
+      <div id="spectatorBox" class="spectator-box">
+        <button id="spectatorToggle" class="mini-btn spectator-toggle" type="button">0 jogadores · 0 pessoas na sala ▾</button>
+        <div id="spectatorList" class="spectator-list hidden"></div>
+      </div>
+      <button id="disconnectBtn" class="mini-btn disconnect-btn" type="button">desconectar</button>
+      <button id="closeRoomBtn" class="mini-btn danger hidden" type="button">fechar sala</button>
+      <button id="resetBtn" class="mini-btn danger">reset lobby</button>
+    </div>
+  </header>
+
+  <div id="eventFeed" class="event-feed" aria-live="polite"></div>
+
+  <div id="turnBanner" class="turn-banner" aria-live="assertive">
+    <div class="turn-banner-inner">
+      <span class="turn-rune">✦</span>
+      <strong>SUA VEZ</strong>
+      <span class="turn-sub">a mesa exige sua ação</span>
+      <span class="turn-rune">✦</span>
+    </div>
+  </div>
+
+  <main id="gameLayout" class="game-layout">
+    <aside id="commPanel" class="side-panel comm-panel">
+      <div class="panel-head">
+        <div>
+          <div class="tab-title">CANAIS</div>
+          <div id="hostBadge" class="host-badge hidden">HOST · log privado</div>
+        </div>
+        <button id="toggleCommBtn" class="panel-toggle" title="Abrir/fechar painel">☰</button>
+      </div>
+      <div class="panel-body">
+        <div class="channel-tabs">
+          <button id="chatTab" class="channel-tab active" type="button">CHAT</button>
+          <button id="hostLogTab" class="channel-tab host-only hidden" type="button">LOG</button>
+        </div>
+        <div id="chatPanel" class="message-panel active"></div>
+        <div id="hostLogPanel" class="message-panel host-only hidden"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="240" placeholder="digitar no chat da mesa...">
+          <button>enviar</button>
+        </form>
+      </div>
+      <div class="collapsed-label">CHAT</div>
+    </aside>
+
+    <section class="table-zone">
+      <div id="lobbyOverlay" class="lobby-overlay">
+        <h2>SALA DE ESPERA</h2>
+        <p id="lobbyCount">0/16 jogadores sentados · 0 na sala · mínimo 2</p>
+        <div id="identityBox" class="identity-box">
+          <div class="identity-title">IDENTIDADE DO JOGADOR</div>
+          <div class="identity-row">
+            <label class="identity-label">Nickname
+              <input id="lobbyNameInput" maxlength="16" placeholder="Seu nickname">
+            </label>
+            <button id="renameBtn" class="mini-btn" type="button">trocar nome</button>
+          </div>
+          <div id="renameError" class="identity-error"></div>
+          <div class="mask-picker lobby-mask-picker">
+            <div class="mask-title">MÁSCARA / AVATAR</div>
+            <div id="lobbyMaskGrid" class="mask-grid placeholder"></div>
+            <p class="mask-note">Sua máscara foi sorteada. Sem repetição enquanto houver máscara livre.</p>
+          </div>
+        </div>
+        <div id="configBox" class="config-box host-config">
+          <div id="configOwnerLine" class="config-owner-line">CONFIGURAÇÃO DO HOST</div>
+          <label>Fichas iniciais para todos
+            <div class="own-number-wrap">
+              <button id="chipsMinus" type="button" class="own-step">◄</button>
+              <input id="cfgChips" type="number" value="5000" min="100" step="500">
+              <button id="chipsPlus" type="button" class="own-step">►</button>
+            </div>
+          </label>
+          <div id="configLockNote" class="locked-note hidden">Somente o dono da sala pode alterar fichas iniciais, blinds, iniciar ou resetar a mesa.</div>
+          <label class="blind-label">Small blind
+            <div id="blindToggle" class="blind-toggle" role="button" tabindex="0" title="Clique para alternar entre 25 e 50">
+              <button id="blindPrev" type="button" class="blind-arrow">◄</button>
+              <input id="cfgSb" type="hidden" value="25">
+              <span id="blindValue" class="blind-value">25</span>
+              <button id="blindNext" type="button" class="blind-arrow">►</button>
+            </div>
+          </label>
+          <label class="preflop-allin-label">Permitir all-in antes do flop?
+            <div id="preFlopAllinToggle" class="blind-toggle preflop-allin-toggle" role="button" tabindex="0" title="Use as setas para alternar entre Sim e Não">
+              <button id="preFlopAllinPrev" type="button" class="blind-arrow">◄</button>
+              <input id="cfgPreFlopAllin" type="hidden" value="false">
+              <span id="preFlopAllinValue" class="blind-value preflop-allin-value">Não</span>
+              <button id="preFlopAllinNext" type="button" class="blind-arrow">►</button>
+            </div>
+          </label>
+          <button id="saveConfigBtn" class="big-btn small">salvar config</button>
+          <button id="startBtn" class="big-btn small">iniciar mesa</button>
+        </div>
+        <div id="lobbyPlayers" class="lobby-players"></div>
+      </div>
+
+      <div id="table" class="casino-table">
+        <div class="table-depth"></div>
+        <div id="centerArea" class="center-area">
+          <div id="stageText" class="stage-text">LOBBY</div>
+          <div id="communityCards" class="community-cards"></div>
+          <div id="potChips" class="pot-chips"></div>
+          <div id="potText" class="pot-text">Aposta total: 0</div>
+        </div>
+      </div>
+
+      <section class="first-person-hud">
+        
+        <div class="local-stack">
+          <div id="myStackName" class="stack-player-name">ALMA</div>
+          <div class="stack-title">SUA STACK</div>
+          <div id="myStackChips" class="stack-chips"></div>
+          <div class="stack-lines">
+            <div>fichas: <span id="myStackAmount">0</span></div>
+            <div>aposta: <span id="myBetAmount">0</span></div>
+          </div>
+          <div id="myStackText" class="stack-text hidden"></div>
+        </div>
+        <div id="myCards" class="my-cards"></div>
+        <div class="actions-box">
+          <div id="turnText" class="turn-text">Aguardando...</div>
+          <div id="actionButtons" class="action-buttons"></div>
+        </div>
+      </section>
+    </section>
+
+    <aside id="wikiPanel" class="wiki-panel">
+      <div class="wiki-head">
+        <div>WIKI DA MESA</div>
+        <button id="toggleWikiBtn" class="panel-toggle" type="button">?</button>
+      </div>
+      <div class="wiki-body">
+        <section class="wiki-card intro">
+          <h2>Como jogar</h2>
+          <p>Você recebe 2 cartas. A mesa revela até 5 cartas comunitárias. A melhor combinação de 5 cartas vence.</p>
+          <ul>
+            <li><b>Pré-flop:</b> todos recebem 2 cartas.</li>
+            <li><b>Flop:</b> 3 cartas aparecem no centro.</li>
+            <li><b>Turn:</b> a 4ª carta aparece.</li>
+            <li><b>River:</b> a 5ª carta aparece.</li>
+            <li><b>Showdown:</b> quem ficou mostra a mão.</li>
+          </ul>
+        </section>
+
+        <section class="wiki-card">
+          <h2>Ranking das mãos</h2>
+          <div id="handRanking" class="hand-ranking"></div>
+        </section>
+
+        <section class="wiki-card compact-rules">
+          <h2>Ações</h2>
+          <p><b>Check:</b> passa sem apostar, se ninguém aumentou.</p>
+          <p><b>Call:</b> paga a aposta atual.</p>
+          <p><b>Raise:</b> aumenta a aposta.</p>
+          <p><b>Fold:</b> desiste da mão.</p>
+          <p><b>All-in:</b> aposta todas as fichas.</p>
+        </section>
+
+        <section class="wiki-card compact-rules">
+          <h2>Blinds</h2>
+          <p><b>SB</b> e <b>BB</b> são apostas obrigatórias. O Big Blind vale 2x o Small Blind.</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <footer class="blood-footer"><span class="blood-signature">aloyadua-Creation</span></footer>
+<script src="/static/js/room.js?v=thd_count_8_3"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texas Hold’in Death</title>
+  <link rel="stylesheet" href="/static/css/v4.css?v=thd_server_8_4">
+  <link rel="icon" href="/static/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/static/assets/apple-touch-icon.png">
+</head>
+<body class="page-home">
+  <div class="retro-noise"></div>
+  <div class="login-skull-bg" aria-hidden="true">
+    <img class="login-skull-bg-gif" src="/static/assets/skull_laugh.gif" alt="">
+  </div>
+  <main class="home-shell">
+    <section class="hero-card">
+      <h1>☠ TEXAS HOLD ☠<br>'In DEATH</h1>
+      <p class="tagline">Uma mesa de poker amaldiçoada onde não se aposta dinheiro: aposta-se a vida, a alma e o sangue.</p>
+      <label class="label">SEU NOME
+        <input id="playerName" maxlength="16" value="" placeholder="Digite seu nickname" autocomplete="off">
+      </label>
+      <div class="mask-picker home-mask-picker">
+        <div class="mask-title">MÁSCARA / AVATAR</div>
+        <div id="homeMaskGrid" class="mask-grid placeholder"></div>
+        <p class="mask-note">Máscara sorteada automaticamente pelo servidor, sem repetir na sala.</p>
+      </div>
+      <div class="home-grid">
+        <button id="createBtn" class="big-btn">CRIAR SALA</button>
+        <div class="join-panel">
+          <label class="label">CÓDIGO DA SALA
+            <input id="roomCodeInput" maxlength="6" placeholder="ABC123" autocomplete="off">
+          </label>
+          <button id="joinBtn" class="big-btn alt">ENTRAR</button>
+        </div>
+      </div>
+      <div class="rules-row">
+        <span>até 16 players</span>
+        <span>mínimo 2 pra iniciar</span>
+        <span>host controla início/config</span>
+      </div>
+    </section>
+  </main>
+  <footer class="blood-footer"><span class="blood-signature">aloyadua-Creation</span></footer>
+<script src="/static/js/lobby.js?v=thd_server_8_4"></script>
+</body>
+</html>
