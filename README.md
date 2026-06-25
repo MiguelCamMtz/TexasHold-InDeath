@@ -1,7 +1,5 @@
 # THD v8.3 - Texas Hold’in Death
 
-Versão limpa com favicon e correção do contador de jogadores da sala.
-
 ## Rodar no Windows
 
 ```powershell
